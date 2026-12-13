@@ -29,11 +29,11 @@
     grid-area: 1 / 2;
     position: relative;
     inset: auto;
-    width: min(43vw, 560px);
+    width: min(38vw, 536px);
     height: auto;
     aspect-ratio: 1;
   }
-  .business-hero-system b { font-size: min(13vw, 164px); }
+  .business-hero-system b { font-size: min(12vw, 148px); letter-spacing: -.055em; }
   .business-hero-facts { grid-column: 1 / -1; margin-top: 0; }
   .business-hero-facts div { padding-block: 16px; }
 }
@@ -75,6 +75,10 @@
   background: #faf9f4;
 }
 .example-memo small { font-size: .7em; }
+.example-contact { margin-top: 32px; color: #2445b8; border-color: currentColor; font-weight: 550; }
+.business-hero-system::before, .business-hero-system::after,
+.business-hero-system span { border-color: rgb(255 255 255 / 23%); }
+.business-hero-system span { border-width: 1px 0 0; }
 .example-memo dl { margin: 20px 0 0; }
 .example-memo dl > div {
   display: grid;
@@ -87,6 +91,7 @@
 .example-memo dl > div:last-child { padding-bottom: 0; }
 .example-memo dt { font-weight: 600; }
 .example-memo dd { margin: 0; }
+.example-memo dd:has(wbr) { word-break: keep-all; overflow-wrap: anywhere; }
 .option-grid article, .service-flow li, .security-grid article { min-height: 0; }
 .option-number { margin-bottom: 44px; }
 .service-flow h3, .security-grid h3, .boundary-grid h3 { margin-top: 32px; }

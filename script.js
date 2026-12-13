@@ -45,3 +45,59 @@ document.addEventListener('click', (event) => {
 });
 
 mobileQuery.addEventListener('change', () => closeMenu());
+
+// Let the header move out of the way during reading. Never hide a focused menu.
+header.classList.add('can-hide');
+function showNavigationTarget() {
+  if (location.hash !== '#primary-navigation') return;
+  header.classList.remove('is-away');
+  if (mobileQuery.matches && !header.classList.contains('menu-open')) menuButton.click();
+}
+window.addEventListener('hashchange', showNavigationTarget);
+showNavigationTarget();
+
+let lastPosition = 0;
+window.addEventListener('scroll', () => {
+  const current = Math.max(0, window.scrollY);
+  if (current > 70 && Math.abs(current - lastPosition) < 10) return;
+  header.classList.toggle('is-away', current > 70 && current > lastPosition);
+  lastPosition = current;
+}, { passive: true });
+
+const career = document.querySelector('#career');
+const topics = document.querySelector('.contact-topics');
+if (career && topics) {
+  function followSection() {
+    const hash = location.hash;
+    if (hash === '#career') career.open = true;
+    if (hash === '#contact' || hash === '#contact-technical') {
+      const value = hash === '#contact-technical' ? 'technical' : 'company';
+      topics.querySelector('input[value="' + value + '"]').checked = true;
+    }
+  }
+
+  career.open = !mobileQuery.matches || location.hash === '#career';
+  mobileQuery.addEventListener('change', () => {
+    if (!mobileQuery.matches) career.open = true;
+  });
+  followSection();
+  window.addEventListener('hashchange', followSection);
+  window.addEventListener('pageshow', followSection);
+  topics.addEventListener('change', (event) => {
+    if (location.hash === '#contact' || location.hash === '#contact-technical') {
+      const hash = event.target.value === 'technical' ? '#contact-technical' : '#contact';
+      history.replaceState(history.state, '', hash);
+    }
+  });
+}
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('heading-enter');
+      observer.unobserve(target);
+    }
+  });
+  document.querySelectorAll('section h2, footer h2').forEach(heading => observer.observe(heading));
+}
