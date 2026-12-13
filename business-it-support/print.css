@@ -39,13 +39,14 @@ li, article { break-inside: avoid; }
 .security-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
 .security-grid p, .exclusion-box p, .service-flow p { font-size: 9pt; }
 footer { margin-top: 4mm; padding-top: 2mm; border-top: 1pt solid; }
-.contact-link { font-size: 12pt; font-weight: 600; }
+.contact-address { font-size: 12pt; font-weight: 600; }
 .contact-caution { font-size: 8pt; }
 .site-header nav, .menu-toggle, .header-cta, .business-hero-system, .service-actions,
-.overview-grid > div, .detail-panel > span, .option-number, .service-flow span,
+.home-availability, .overview-grid > div, .service-examples, .option-number, .service-flow span,
 .remote-statement .eyebrow, .exclusion-box .eyebrow, .security-grid article > span,
 .about-service-grid .text-link, .brochure-section, footer .eyebrow, footer h2,
-footer .footer-lead > p:not(.contact-caution), .privacy-note, .footer-bottom { display: none; }
+.contact-layout p:not(.contact-address), .contact-link, .contact-example,
+.career-contact, .privacy-note, .footer-bottom { display: none; }
 
 .remote-section h2, .about-service h2 { font-size: 12pt; }
 #flow ~ .business-section { margin-top: 3mm; }

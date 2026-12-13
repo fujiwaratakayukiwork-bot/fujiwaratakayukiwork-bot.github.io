@@ -177,9 +177,9 @@ img,svg{max-width:100%;height:auto}
 .home-intro .eyebrow { color: #2445b8; text-transform: uppercase; }
 .home-intro h1 {
   margin: 32px 0 26px;
-  font-size: clamp(48px, 6.4vw, 98px);
+  font-size: clamp(40px, 6.4vw, 98px);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.18;
   letter-spacing: -.06em;
 }
 .home-hero .hero-system {
@@ -193,7 +193,11 @@ img,svg{max-width:100%;height:auto}
 .hero-years { display: grid; justify-items: center; color: white; }
 .home-hero .hero-years b { font-size: clamp(76px, 11vw, 174px); line-height: 1; }
 .hero-years small { font: 11px var(--font-mono); letter-spacing: .16em; }
-.home-lead { max-width: 38em; margin: 0; line-height: 1.9; }
+.home-lead { max-width: 35em; margin: 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.9; }
+.home-lead, .business-hero-lead, .services .skill-list p, .about-question, .contact-layout p { text-wrap: balance; }
+.home-lead, .service-question, .coach-help { word-break: keep-all; overflow-wrap: anywhere; }
+.services h3 span { display: inline-block; }
+.home-availability { margin: 18px 0 0; color: #2445b8; font-size: 14px; font-weight: 600; line-height: 1.7; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; margin-top: 30px; }
 .home-page .service-details-link { width: auto; gap: 24px; margin: 0; font: inherit; font-size: 14px; letter-spacing: 0; }
 .home-page .primary-link { background: var(--ink); color: var(--paper); }
@@ -204,7 +208,39 @@ img,svg{max-width:100%;height:auto}
 .home-page .skill-list article { grid-template-columns: minmax(28px, 7vw) minmax(0, 1fr); }
 .home-page .skill-list p { max-width: 46em; }
 .home-page .skill-list p:last-child { margin-bottom: 0; }
-.home-page .skill-list .service-subtitle { margin: 0 0 10px; color: var(--ink); font-weight: 600; }
+.services .skill-list article { row-gap: 20px; }
+.services .skill-list article > div:last-child { grid-column: 2; }
+.services .skill-list .eyebrow, .service-question span {
+  display: block;
+  margin-bottom: 10px;
+  color: #2445b8;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+}
+.services .skill-no { line-height: 1.9; }
+.services .skill-list h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.35vw, 36px);
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.services .skill-list .service-question {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.65;
+  font-weight: 550;
+}
+.services .skill-list .coach-help { margin-top: 12px; font-size: 14px; }
+@media (min-width: 961px) {
+  .home-page .services article { grid-template-columns: 5vw minmax(0, .8fr) minmax(0, 1fr); }
+  .services .skill-list article > div:last-child { grid-column: 3; }
+}
+.about-grid p { margin: 0; }
+.about-grid .about-question { color: var(--ink); font: 500 clamp(20px, 1.65vw, 26px)/1.65 "Yu Mincho", serif; }
+.about-bio { border-top: 1px solid var(--line); padding-top: 18px; font-size: 15px; }
 .home-page .about-subhead { margin: 60px 0 20px; font-size: clamp(22px, 2.1vw, 32px); font-weight: 550; }
 .principles { margin: 0; }
 .principles div { display: grid; grid-template-columns: 7em 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
@@ -213,18 +249,14 @@ img,svg{max-width:100%;height:auto}
 .home-page .timeline h4, .home-page .credential-list h4 { margin: 0 0 10px; font-size: clamp(18px, 2vw, 24px); font-weight: 520; }
 .home-page .credential-list article { min-height: 0; }
 .home-page .credential-list h4 { margin: 32px 0 0; }
-.home-page .footer-lead { padding-block: clamp(38px, 5vw, 74px); }
-.home-page .footer-lead p { max-width: 40em; }
-.home-page .footer-lead .contact-link { margin: 8px 0 20px; }
-.home-page .footer-lead .home-text-link { color: var(--paper); }
 @media (max-width: 640px) {
   .home-hero { min-height: 0; padding: 114px 22px 32px; }
   .home-intro { width: 100%; }
   .home-intro .eyebrow { font-size: 10px; letter-spacing: .08em; }
-  .home-intro h1 { margin: 24px 0; font-size: clamp(36px, 9.6vw, 56px); }
+  .home-intro h1 { margin: 24px 0; font-size: clamp(32px, 10.7vw, 56px); }
   .home-hero .hero-system {
-    width: clamp(160px, 48vw, 245px);
-    inset: auto -8vw -42px auto;
+    width: min(46vw, 184px);
+    inset: auto -8vw -36px auto;
     transform: none;
   }
   .home-hero .hero-years b { font-size: 52px; }
@@ -233,5 +265,36 @@ img,svg{max-width:100%;height:auto}
   .home-page .section-head { gap: 16px; }
   .principles div { grid-template-columns: 1fr; gap: 8px; }
   .home-page .about-subhead { margin-top: 42px; }
-  .home-page .contact-options .contact-link { gap: 12px; font-size: clamp(16px, 5.25vw, 24px); }
+  .home-page .services .service-details-link { gap: 12px; padding-inline: 12px; font-size: 13px; }
+}
+
+/* Inquiry details shared by both pages. */
+.footer-lead { padding-block: clamp(28px, 4vw, 60px); }
+.footer-lead h2 { margin: 0 0 clamp(28px, 4vw, 60px); font-size: clamp(24px, 6.9vw, 76px); line-height: 1.27; }
+.contact-layout, .career-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; }
+.contact-layout > div { min-width: 0; }
+.footer-lead h3 { margin: 0 0 12px; font-size: 18px; font-weight: 550; }
+.contact-layout p, .career-contact p { max-width: 34em; margin: 0; line-height: 1.8; color: #c4c2bb; }
+.contact-layout .contact-address, .contact-template { -webkit-user-select: all; user-select: all; }
+.contact-layout .contact-address { margin: 20px 0; color: var(--paper); font-size: clamp(19px, 2.55vw, 38px); overflow-wrap: anywhere; }
+.footer-lead .contact-link {
+  margin: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.footer-lead .contact-link:hover { color: var(--paper); background: transparent; }
+.contact-layout .contact-template { margin-top: 18px; padding-left: 18px; border-left: 2px solid #708aff; color: var(--paper); }
+.footer-lead > .contact-caution:not(.eyebrow) { margin: 24px 0 0; max-width: none; font-size: 14px; color: #c4c2bb; }
+.career-contact { margin-top: 36px; border-top: 1px solid #444; padding-top: 24px; align-items: baseline; }
+.career-contact p { margin-top: 12px; font-size: 14px; text-wrap: balance; }
+.privacy-note { color: #aaa; font-size: 13px; line-height: 1.75; }
+@media (max-width: 800px) {
+  .contact-layout, .career-contact { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .contact-layout .contact-address { margin: 12px 0; font-size: clamp(19px, 5.9vw, 30px); }
+  .career-contact { gap: 0; }
+  .career-contact h3 { margin: 0; }
 }
