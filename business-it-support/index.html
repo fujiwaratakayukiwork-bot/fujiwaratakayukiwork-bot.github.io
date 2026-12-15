@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://fujiwaraworks.com/business-it-support/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" media="screen" href="/styles.css?v=quiet-1">
-  <link rel="stylesheet" media="screen" href="/business-it-support/business-it-support.css?v=quiet-1">
+  <link rel="stylesheet" media="screen" href="/business-it-support/business-it-support.css?v=guide-20261215">
   <link rel="stylesheet" media="print" href="/business-it-support/print.css?v=consultation-1">
   <script src="/script.js?v=quiet-1" defer></script>
 
@@ -37,7 +37,18 @@
   </header>
 
   <section class="business-hero" id="top">
-    <div class="business-hero-system" aria-hidden="true"><span></span><span></span><b>IT</b></div>
+    <svg class="business-hero-system" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <circle cx="200" cy="200" r="200" fill="var(--blue)"/>
+      <path fill="white" d="M132 88h78a66 66 0 0 1 0 132h-61l-53 26 7-33C81 202 66 180 66 154a66 66 0 0 1 66-66Z"/>
+      <g fill="var(--blue)">
+        <circle cx="130" cy="151" r="10"/><circle cx="169" cy="151" r="10"/><circle cx="208" cy="151" r="10"/>
+      </g>
+      <g fill="var(--blue)" stroke="white" stroke-linejoin="round" stroke-linecap="round">
+        <path stroke="var(--blue)" stroke-width="26" d="M220 185h55a56 56 0 0 1 56 56c0 21-11 39-29 49l6 26-42-19h-46a56 56 0 0 1 0-112Z"/>
+        <path stroke-width="8" d="M220 185h55a56 56 0 0 1 56 56c0 21-11 39-29 49l6 26-42-19h-46a56 56 0 0 1 0-112Z"/>
+        <path fill="none" stroke-width="10" d="m220 241 19 18 35-36"/>
+      </g>
+    </svg>
     <div class="business-hero-copy">
       <p class="eyebrow">NATIONWIDE / <span>REMOTE-FIRST</span> / <span>BUSINESS IT</span></p>
       <h1>社内のITに、<br>相談相手を。</h1>
@@ -47,6 +58,11 @@
         <a class="service-button service-button-primary" href="#health-check">初回の相談内容を見る <span aria-hidden="true">↓</span></a>
         <a class="service-button" href="mailto:contact@fujiwaraworks.com?subject=%E6%B3%95%E4%BA%BA%E5%90%91%E3%81%91IT%E6%94%AF%E6%8F%B4%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%EF%BC%9A%0D%0A%E5%88%A9%E7%94%A8%E4%B8%AD%E3%81%AE%E6%A9%9F%E5%99%A8%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A%0D%0A%E5%B8%8C%E6%9C%9B%E6%99%82%E6%9C%9F%EF%BC%88%E4%BB%BB%E6%84%8F%EF%BC%89%EF%BC%9A">メールで問い合わせる <span aria-hidden="true">↗</span></a>
       </div>
+      <a class="guide-quick-link" href="/business-it-support/fujiwara-works-service-guide.pdf?v=20261215" target="_blank" rel="noopener noreferrer" aria-label="サービス案内を開く（PDF・全2ページ、新しいタブ）">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>
+        <span>サービス案内を開く（PDF・全2ページ）</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
     </div>
     <div class="business-hero-facts" aria-label="サービスの特長"><div><b>30+</b><span>YEARS IN IT</span></div><div><b>全国</b><span>REMOTE-FIRST</span></div><div><b>第三者</b><span>VENDOR-NEUTRAL VIEW</span></div></div>
   </section>
@@ -178,9 +194,20 @@
     </div>
   </section>
 
-  <section class="brochure-section" aria-labelledby="brochure-title">
-    <div><p class="eyebrow">SERVICE GUIDE / PDF</p><h2 id="brochure-title">検討用の<br><em>2ページ資料。</em></h2><p>相談できること、お客様とFUJIWARA WORKSの役割、支援の範囲をまとめています。社内での検討にお使いください。</p></div>
-    <a class="round-link brochure-link" href="/business-it-support/fujiwara-works-service-guide.pdf" target="_blank" rel="noopener noreferrer"><span>VIEW<br>PDF</span><span aria-hidden="true">↗</span></a>
+  <section class="brochure-section" id="service-guide" aria-labelledby="brochure-title">
+    <div class="guide-intro">
+      <p class="eyebrow">SERVICE GUIDE</p>
+      <h2 id="brochure-title">法人向けIT支援のご案内</h2>
+      <p>相談例や費用の決め方、役割分担をまとめました。<wbr>社内でのご検討にお使いください。</p>
+    </div>
+    <div class="guide-action">
+      <a class="brochure-link" href="/business-it-support/fujiwara-works-service-guide.pdf?v=20261215" target="_blank" rel="noopener noreferrer" aria-describedby="guide-format">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>
+        <span>PDFを開く</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <p id="guide-format">A4・全2ページ　新しいタブで開きます</p>
+    </div>
   </section>
 
   <footer id="contact">
