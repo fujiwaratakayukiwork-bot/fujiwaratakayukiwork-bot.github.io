@@ -20,20 +20,20 @@ img,svg{max-width:100%;height:auto}
 .about-profile {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(220px, .78fr) minmax(0, 1.35fr);
-  gap: 34px clamp(36px, 8vw, 132px);
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 1.55fr);
+  gap: 34px clamp(36px, 6vw, 96px);
   align-items: start;
   max-width: 1230px;
+  width: 100%;
   margin-inline: auto;
 }
 .profile-heading .section-index { margin: 0 0 22px; }
 .profile-heading h2 { font-size: clamp(44px, 4.8vw, 74px); line-height: 1.15; }
 .profile-heading .eyebrow { margin: 14px 0 0; color: #575752; line-height: 1.65; }
-.about-profile-figure { grid-area: 1 / 1 / 3; width: 100%; max-width: 390px; margin: 0; align-self: center; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 24px; }
 .about-profile-copy .about-grid { grid-template-columns: 1fr; gap: 20px; margin: 0 0 10px; }
+.about-grid h3 { margin: 0; font-size: clamp(24px, 2.45vw, 36px); font-weight: 550; line-height: 1.45; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; }
 .about-grid .memo-link { justify-self: start; color: #2445b8; border-color: currentColor; font-weight: 550; }
-.about-profile-image{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.about-profile-note{margin:0;padding-top:24px;border-top:1px solid var(--line);font-size:clamp(17px,1.4vw,20px);line-height:1.8}
 .services{background:var(--paper);color:var(--ink)}
 .services .skill-list{border-top:1px solid var(--ink)}
 .services .skill-list article{border-bottom:1px solid var(--line)}
@@ -122,20 +122,11 @@ img,svg{max-width:100%;height:auto}
   .section-pad{padding:76px 22px}
   .writing-footer{padding:24px 22px 36px 60px}
   .writing-heading-phrase{display:inline-block;white-space:nowrap}
-  .about-profile {
-    grid-template-columns: minmax(0, 1fr) min(34vw, 166px);
-    align-items: center;
-    gap: 30px 16px;
-    width: 100%;
-  }
-  .profile-heading .eyebrow span { display: none; }
-  .profile-heading .eyebrow { word-break: keep-all; overflow-wrap: anywhere; }
-  .about-profile-figure { grid-area: auto; }
-  .about-profile-copy { grid-column: 1 / -1; }
+  .about-profile { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .profile-links { margin-top: 10px; }
   .about-profile-copy .about-grid { gap: 16px; }
   .profile-heading .section-index { margin-bottom: 16px; }
-  .profile-heading .eyebrow { font-size: 10px; letter-spacing: .06em; max-width: 24ch; }
-  .about-profile-note{padding-top:20px;font-size:17px}
+  .profile-heading .eyebrow { font-size: 10px; letter-spacing: .06em; }
   .about h2,.section-head h2,.career h2,.credentials h2,.coach-copy h2,.footer-lead h2{font-size:clamp(39px,12vw,52px);line-height:1.03}
   .about h2{font-size:clamp(30px,9vw,48px)}
   .about-grid p,.skill-list p,.timeline p,.project-copy p,.coach-copy>p:not(.eyebrow),.footer-lead>p:not(.eyebrow){font-size:16px}
@@ -201,37 +192,62 @@ body .site-header.can-hide { position: fixed; }
   position: relative;
   isolation: isolate;
   display: grid;
-  align-items: center;
-  min-height: min(88svh, 880px);
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  column-gap: 4vw;
+  align-content: center;
+  min-height: min(88svh, 860px);
   overflow: hidden;
-  padding: clamp(140px, 12vw, 184px) 6vw clamp(60px, 6vw, 96px);
+  padding: clamp(120px, 9.5vw, 152px) max(6vw, (100vw - 1430px) / 2) clamp(54px, 5vw, 80px);
   border-bottom: 1px solid var(--line);
 }
-.home-intro { width: 60%; max-width: 860px; }
-.home-intro .eyebrow { color: #2445b8; text-transform: uppercase; }
+.home-intro { align-self: end; }
+.home-intro .eyebrow {
+  margin: 0;
+  color: #2445b8;
+  font: 600 clamp(13px, 1.1vw, 16px)/1.65 var(--font-sans);
+  letter-spacing: .045em;
+}
 .home-intro h1 {
-  margin: 32px 0 26px;
-  font-size: clamp(40px, 6.4vw, 98px);
+  margin: 24px 0 32px;
+  font-size: min(5.85vw, 94px);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.23;
   letter-spacing: -.06em;
 }
+.home-details { align-self: start; }
+.hero-profile {
+  position: relative;
+  grid-area: 1 / 2 / 3;
+  place-self: center;
+  width: min(28vw, 390px);
+  margin: 0;
+}
+.hero-profile img { display: block; width: 100%; height: auto; }
+.hero-profile figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-top: 14px;
+  line-height: 1.5;
+}
+.hero-profile strong { font-size: clamp(18px, 1.5vw, 23px); letter-spacing: .05em; }
+.hero-profile figcaption span { font-size: clamp(12px, 1vw, 14px); color: #53534f; }
 .home-hero .hero-system {
   z-index: -1;
-  width: min(38vw, 590px);
+  width: 110%;
   height: auto;
   aspect-ratio: 1;
-  inset: 54% -3.5vw auto auto;
+  inset: 44% auto auto 40%;
   transform: translateY(-50%);
 }
-.hero-years { display: grid; justify-items: center; color: white; }
-.home-hero .hero-years b { font-size: clamp(70px, 9.9vw, 156px); line-height: 1; letter-spacing: -.065em; padding-right: .065em; }
-.hero-years small { font: 11px var(--font-mono); letter-spacing: .16em; }
-.home-lead p { margin: 0; text-wrap: balance; }
+.home-lead p { margin: 0; }
+.home-lead p:first-child { margin-left: -.45em; font-size: min(1.14em, 2.65vw); font-weight: 550; }
 .home-lead p + p { margin-top: .55em; }
-.home-lead { max-width: 35em; margin: 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.9; }
-.home-lead, .business-hero-lead, .services .skill-list p, .about-question, .contact-layout p { text-wrap: balance; }
-.home-lead, .service-question, .service-question + p, .coach-help, .career-contact p, .about-grid p:has(wbr) { word-break: keep-all; overflow-wrap: anywhere; }
+.home-lead { max-width: 36em; margin: 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.9; text-wrap: pretty; }
+.business-hero-lead, .services .skill-list p, .about-question, .contact-layout p { text-wrap: balance; }
+.service-question, .service-question + p, .coach-help, .career-contact p, .about-question { word-break: keep-all; overflow-wrap: anywhere; }
 .services h3 span { display: inline-block; }
 .home-availability { margin: 18px 0 0; color: #2445b8; font-size: 14px; font-weight: 600; line-height: 1.7; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; margin-top: 30px; }
@@ -296,7 +312,7 @@ body .site-header.can-hide { position: fixed; }
 }
 .about-grid p { margin: 0; }
 .about-grid .about-question { color: var(--ink); font: 500 clamp(20px, 1.85vw, 28px)/1.65 "Yu Mincho", serif; }
-.about-bio { border-top: 1px solid var(--line); padding-top: 18px; font-size: 15px; }
+.about-grid .about-example { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 28px; }
 .home-page .about-subhead { margin: 60px 0 20px; font-size: clamp(22px, 2.1vw, 32px); font-weight: 550; }
 .home-page .background h2 { margin-top: 0; letter-spacing: -.035em; line-height: 1.5; }
 #career { margin-top: clamp(38px, 5vw, 60px); border-block: 1px solid var(--line); }
@@ -330,18 +346,25 @@ body .site-header.can-hide { position: fixed; }
 .home-page .credential-list article { min-height: 0; }
 .home-page .credential-list h4 { margin: 32px 0 0; }
 @media (max-width: 640px) {
-  .home-hero { min-height: 0; padding: 114px 22px 32px; }
-  .home-intro { width: 100%; }
-  .home-intro .eyebrow { font-size: 10px; letter-spacing: .08em; }
-  .home-intro h1 { margin: 24px 0; font-size: clamp(32px, 10.7vw, 56px); }
-  .home-hero .hero-system {
-    width: min(43vw, 174px);
-    inset: auto -6vw -30px auto;
-    transform: none;
+  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 104px 22px 40px; }
+  .home-intro h1 { margin: 16px 0 22px; font-size: min(9.8vw, 56px); }
+  .hero-profile {
+    grid-area: auto;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 6vw;
+    margin-bottom: 22px;
   }
-  .home-hero .hero-years b { font-size: 47px; }
-  .hero-years small { font-size: 8px; }
-  .home-actions { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 24px; }
+  .hero-profile img { width: min(26vw, 132px); }
+  .hero-profile figcaption { display: grid; padding-top: 0; }
+  .hero-profile strong { font-size: 21px; }
+  .home-hero .hero-system { width: min(29vw, 146px); inset: 50% auto auto max(-13vw, -65px); }
+  .home-lead { font-size: 15px; line-height: 1.8; }
+  .home-lead p:first-child { font-size: clamp(14px, 4.3vw, 18px); }
+  .home-lead br { display: none; }
+  .home-actions { gap: 8px 20px; margin-top: 20px; }
+  .home-page .primary-link { width: 100%; }
   .home-page .section-head { gap: 16px; }
   .home-page .skill-list article {
     grid-template-columns: 26px minmax(0, 1fr);
@@ -354,7 +377,7 @@ body .site-header.can-hide { position: fixed; }
   .home-page .skill-list h3 { margin: 0; }
   .home-page .services .service-question { margin-top: 8px; }
   .home-page .about { padding-block: 56px; gap: 20px; }
-  .home-page .about-grid p:not(.about-bio, .about-question) { font-size: clamp(15px, 4vw, 16px); }
+  .home-page .about-grid p:not(.about-question) { font-size: clamp(15px, 4vw, 16px); }
   .home-page .background .section-index { margin: 0; }
   .principles div { grid-template-columns: 1fr; gap: 8px; }
   .home-page .about-subhead { margin-top: 42px; }
